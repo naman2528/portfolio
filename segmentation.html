@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Customer Segmentation Lab</title>
+<meta name="claude:search" content="An interactive unsupervised learning demo. It generates synthetic customer recency, frequency and monetary data, runs k-means clustering with k-means++ initialisation written from scratch, shows the elbow curve, silhouette scores, a live cluster scatter plot, step-by-step centroid movement and a business profile table for each customer segment.">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>:root{
+  --bg:#070A18;--ink:#F3F5FF;--muted:#A5AED3;--line:rgba(255,255,255,.14);--glass:rgba(255,255,255,.06);--fill:rgba(255,255,255,.07);
+  --cyan:#22E4FF;--magenta:#FF3DA0;--yellow:#FFD84A;--violet:#8B5CF6;--good:#5CFFA8;--grid:rgba(255,255,255,.08);--pre:rgba(0,0,0,.35);
+  --g1:#22E4FF;--g2:#8B5CF6;--g3:#FF3DA0;--grad:linear-gradient(95deg,var(--g1),var(--g2) 48%,var(--g3));
+  --font-display:'Bricolage Grotesque','Helvetica Neue',Arial,sans-serif;--font-body:'IBM Plex Sans','Helvetica Neue',Arial,sans-serif;--font-mono:'IBM Plex Mono',ui-monospace,Menlo,Consolas,monospace;
+  color-scheme:dark;
+}
+:root[data-theme="light"]{
+  --bg:#F3F5FD;--ink:#0C1230;--muted:#475177;--line:rgba(12,18,48,.16);--glass:rgba(255,255,255,.78);--fill:rgba(12,18,48,.06);
+  --cyan:#0A86AA;--magenta:#C81E78;--yellow:#A56A00;--violet:#6D3FE0;--good:#0B8F5A;--grid:rgba(12,18,48,.09);--pre:rgba(12,18,48,.06);
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font-body);font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:radial-gradient(800px 500px at 90% 0%,rgba(139,92,246,.2),transparent 60%),radial-gradient(600px 400px at 0% 100%,rgba(255,61,160,.13),transparent 60%)}
+h1,h2,h3{font-family:var(--font-display);line-height:1.1;margin:0;letter-spacing:-.02em;text-wrap:balance}
+p{margin:0}a{color:inherit}
+.wrap{max-width:1180px;margin:0 auto;padding:0 18px}
+:focus-visible{outline:3px solid var(--cyan);outline-offset:2px;border-radius:6px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:16px 0;flex-wrap:wrap}
+.back{text-decoration:none;font-weight:600;font-size:15px;border:1px solid var(--line);background:var(--glass);padding:8px 16px;border-radius:999px}
+.back:hover{border-color:var(--cyan)}
+.tag{font-family:var(--font-mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--cyan)}
+.grad{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero{padding:10px 0 24px}
+.hero h1{font-size:clamp(32px,5.2vw,56px);font-weight:800;margin:8px 0 12px}
+.hero p{color:var(--muted);max-width:68ch;font-size:17px}
+.note{font-size:13.5px;color:var(--muted);border-left:3px solid var(--yellow);padding:6px 12px;margin-top:14px;max-width:80ch;background:var(--fill);border-radius:0 8px 8px 0}
+.grid{display:grid;gap:16px}
+.g2{grid-template-columns:1fr 1fr}.g3{grid-template-columns:repeat(3,1fr)}.g4{grid-template-columns:repeat(4,1fr)}
+.g21{grid-template-columns:1.25fr .75fr}
+.card{background:var(--glass);border:1px solid var(--line);border-radius:18px;padding:20px;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);min-width:0}
+.card h2{font-size:21px;font-weight:700;margin-bottom:4px}
+.card .sub{color:var(--muted);font-size:14px;margin-bottom:14px}
+canvas.chart{display:block;width:100%;height:300px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px;margin-bottom:16px}
+.kpi{background:var(--fill);border-radius:14px;padding:12px 14px}
+.kpi b{display:block;font-family:var(--font-display);font-size:28px;font-weight:800;letter-spacing:-.02em;line-height:1.1}
+.kpi span{font-size:12.5px;color:var(--muted)}
+.ctl{display:grid;gap:4px;margin-bottom:12px}
+.ctl label{display:flex;justify-content:space-between;font-size:14px;font-weight:500;gap:8px}
+.ctl output{font-family:var(--font-mono);color:var(--yellow)}
+input[type=range]{width:100%;accent-color:var(--cyan);height:26px}
+input[type=number],select{width:100%;background:var(--fill);border:1.5px solid var(--line);border-radius:10px;padding:9px 12px;color:var(--ink);font:inherit;font-size:15px}
+select option{background:var(--bg);color:var(--ink)}
+input:focus,select:focus{outline:none;border-color:var(--cyan)}
+.btn{border:1.5px solid var(--line);background:var(--glass);color:var(--ink);padding:10px 18px;border-radius:12px;font:600 15px var(--font-body);cursor:pointer;transition:transform .15s,border-color .15s}
+.btn:hover{transform:translateY(-2px);border-color:var(--cyan)}
+.btn.primary{background:var(--grad);border-color:transparent;color:#070A18}
+.btn:disabled{opacity:.5;cursor:default;transform:none}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{text-align:right;padding:8px 10px;border-bottom:1px solid var(--line);white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+th{font-family:var(--font-mono);font-size:12px;font-weight:500;color:var(--muted);letter-spacing:.04em;text-transform:uppercase}
+.scroll{overflow-x:auto}
+tr.best td{color:var(--good);font-weight:600}
+.pill{display:inline-block;padding:2px 10px;border-radius:999px;font-size:12.5px;font-weight:600;color:#070A18}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;color:var(--muted);margin-top:8px}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:-1px}
+details{margin-top:18px}
+summary{cursor:pointer;font-weight:600}
+details p,details li{color:var(--muted);font-size:15px;margin-top:8px}
+code{font-family:var(--font-mono);font-size:.9em;background:var(--fill);padding:1px 6px;border-radius:5px}
+.foot{padding:30px 0 50px;color:var(--muted);font-size:13.5px}
+.confm{display:grid;grid-template-columns:auto 1fr 1fr;gap:6px;font-size:13.5px;align-items:stretch;max-width:340px}
+.confm div{padding:10px;border-radius:10px;text-align:center;background:var(--fill)}
+.confm .h{background:none;color:var(--muted);font-size:12px;display:grid;place-items:center}
+@media(max-width:900px){.g2,.g3,.g4,.g21{grid-template-columns:1fr}.g4{grid-template-columns:1fr 1fr}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style></head>
+<body><div class="wrap">
+<div class="top"><a class="back" href="../index.html#projects" target="_top">← Back to portfolio</a><span class="tag">Lab 02 · Clustering</span></div>
+<div class="hero"><h1>Customer <span class="grad">Segmentation</span> Lab</h1>
+<p>Group customers by how recently they bought, how often, and how much they spend (RFM). K-means finds the segments, the elbow and silhouette charts help choose how many, and the profile table turns clusters into actions for marketing.</p>
+<p class="note">Data is synthetic: 900 customers generated from four hidden behaviour groups with a fixed seed. The algorithm is not told the groups, so you can check whether it rediscovers them.</p></div>
+
+<div class="kpis" id="kpis"></div>
+<div class="grid g21">
+  <div class="card" style="align-self:start"><h2>Clusters</h2><p class="sub">Each dot is a customer. Axes are standardised log values, so distances are fair across features.</p>
+    <div class="row" style="margin-bottom:8px"><div class="ctl" style="margin:0;min-width:140px"><label for="ax">X axis</label><select id="ax"><option value="0">Recency</option><option value="1">Frequency</option><option value="2" selected>Monetary</option></select></div>
+    <div class="ctl" style="margin:0;min-width:140px"><label for="ay">Y axis</label><select id="ay"><option value="0" selected>Recency</option><option value="1">Frequency</option><option value="2">Monetary</option></select></div></div>
+    <canvas class="chart" id="c-scatter" style="height:380px"></canvas><div class="legend" id="legend"></div></div>
+  <div class="grid">
+    <div class="card"><h2>Choose k</h2><div class="ctl"><label for="k">Number of clusters <output id="o-k">4</output></label><input type="range" id="k" min="2" max="8" value="4"></div>
+      <div class="row"><button class="btn primary" id="run">Re-run k-means</button><button class="btn" id="stepbtn">Step through</button></div>
+      <p class="sub" id="iter" style="margin-top:10px"></p></div>
+    <div class="card"><h2>Elbow method</h2><p class="sub">Within-cluster distance falls as k grows. Look for the bend.</p><canvas class="chart" id="c-elbow" style="height:220px"></canvas></div>
+    <div class="card"><h2>Silhouette score</h2><p class="sub">Higher means tighter, better separated clusters.</p><canvas class="chart" id="c-sil" style="height:220px"></canvas></div>
+  </div>
+</div>
+<div class="card" style="margin-top:16px"><h2>Segment profiles</h2><p class="sub">What each cluster looks like in real units, with a suggested action.</p><div class="scroll"><table id="tbl"></table></div></div>
+<details class="card"><summary>How this works</summary><ul>
+<li><b>Features:</b> recency (days since last order), frequency (orders in 12 months) and monetary (spend in 12 months). Recency, frequency and spend are log-transformed to tame skew, then standardised.</li>
+<li><b>K-means:</b> pick k starting centres with k-means++, assign every customer to the nearest centre, move each centre to its cluster mean, repeat until nothing changes. The best of 8 random starts (lowest inertia) is kept.</li>
+<li><b>Elbow:</b> inertia is the sum of squared distances to the assigned centre. <b>Silhouette:</b> for each customer, (b − a) / max(a, b), where a is the mean distance inside its cluster and b is the mean distance to the nearest other cluster.</li>
+<li><b>Caveat:</b> real data rarely has clean groups. The "recommended k" is a starting point, not an answer, and segments should be sanity-checked with business knowledge.</li></ul></details>
+<div class="foot">Plain JavaScript, no libraries. The same seed always produces the same data.</div>
+</div>
+<script>/* shared helpers for the portfolio lab projects */
+const $ = id => document.getElementById(id);
+const clamp = (x,a,b) => Math.max(a, Math.min(b, x));
+function mulberry32(a){ return function(){ a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+function makeRng(seed){ const u = mulberry32(seed); let spare = null;
+  return { u, n(){ if (spare !== null){ const s = spare; spare = null; return s; } let a = 0, b = 0; while (a === 0) a = u(); b = u(); const r = Math.sqrt(-2*Math.log(a)); spare = r*Math.sin(2*Math.PI*b); return r*Math.cos(2*Math.PI*b); },
+    pois(l){ const L = Math.exp(-l); let k = 0, p = 1; do { k++; p *= u(); } while (p > L); return k-1; },
+    exp(m){ return -m*Math.log(1-u()); } }; }
+/* ---- theme sync with the portfolio page ---- */
+(function(){
+  function apply(t){ if (t !== 'light' && t !== 'dark') return; document.documentElement.setAttribute('data-theme', t); try { localStorage.setItem('theme', t); } catch(e){} window.dispatchEvent(new Event('themechange')); }
+  let t = null; try { t = localStorage.getItem('theme'); } catch(e){}
+  if (!t){ const h = location.hash.replace('#',''); if (h === 'light' || h === 'dark') t = h; }
+  if (!t) t = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+  document.documentElement.setAttribute('data-theme', t);
+  window.addEventListener('message', e => { if (e.data && e.data.theme) apply(e.data.theme); });
+})();
+const cssv = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+/* ---- canvas charts ---- */
+function fit(cv){ const dpr = Math.min(devicePixelRatio || 1, 2), r = cv.getBoundingClientRect(); const w = r.width, h = r.height; cv.width = Math.round(w*dpr); cv.height = Math.round(h*dpr); const ctx = cv.getContext('2d'); ctx.setTransform(dpr,0,0,dpr,0,0); ctx.clearRect(0,0,w,h); return { ctx, w, h }; }
+function niceTicks(a,b,n){ const span = b - a, step0 = span/n, mag = Math.pow(10, Math.floor(Math.log10(step0))), r = step0/mag; const step = (r < 1.5 ? 1 : r < 3.5 ? 2 : r < 7.5 ? 5 : 10)*mag; const out = []; for (let v = Math.ceil(a/step)*step; v <= b + 1e-9; v += step) out.push(+v.toPrecision(12)); return out; }
+function axes(cv, o){
+  const { ctx, w, h } = fit(cv); const m = Object.assign({ l:52, r:14, t:14, b:40 }, o.m || {});
+  const pw = w - m.l - m.r, ph = h - m.t - m.b;
+  const X = x => m.l + (x - o.x[0])/(o.x[1]-o.x[0])*pw, Y = y => m.t + ph - (y - o.y[0])/(o.y[1]-o.y[0])*ph;
+  ctx.font = '12px "IBM Plex Mono", monospace'; ctx.lineWidth = 1;
+  const fmt = o.fx || (v => v), fmy = o.fy || (v => v);
+  niceTicks(o.x[0], o.x[1], o.nx || 6).forEach(v => { ctx.strokeStyle = cssv('--grid'); ctx.beginPath(); ctx.moveTo(X(v), m.t); ctx.lineTo(X(v), m.t+ph); ctx.stroke(); ctx.fillStyle = cssv('--muted'); ctx.textAlign = 'center'; ctx.fillText(fmt(v), X(v), m.t+ph+16); });
+  niceTicks(o.y[0], o.y[1], o.ny || 5).forEach(v => { ctx.strokeStyle = cssv('--grid'); ctx.beginPath(); ctx.moveTo(m.l, Y(v)); ctx.lineTo(m.l+pw, Y(v)); ctx.stroke(); ctx.fillStyle = cssv('--muted'); ctx.textAlign = 'right'; ctx.fillText(fmy(v), m.l-8, Y(v)+4); });
+  ctx.strokeStyle = cssv('--line'); ctx.strokeRect(m.l, m.t, pw, ph);
+  ctx.fillStyle = cssv('--muted'); ctx.textAlign = 'center'; if (o.xl) ctx.fillText(o.xl, m.l+pw/2, h-6);
+  if (o.yl){ ctx.save(); ctx.translate(13, m.t+ph/2); ctx.rotate(-Math.PI/2); ctx.fillText(o.yl, 0, 0); ctx.restore(); }
+  return { ctx, w, h, X, Y, m, pw, ph };
+}
+function line(A, xs, ys, color, width, dash){ const c = A.ctx; c.save(); c.beginPath(); c.rect(A.m.l, A.m.t, A.pw, A.ph); c.clip(); c.strokeStyle = color; c.lineWidth = width || 2; c.setLineDash(dash || []); c.lineJoin = 'round'; c.beginPath(); xs.forEach((x,i) => { const px = A.X(x), py = A.Y(ys[i]); i ? c.lineTo(px,py) : c.moveTo(px,py); }); c.stroke(); c.restore(); }
+function band(A, xs, lo, hi, color){ const c = A.ctx; c.save(); c.beginPath(); c.rect(A.m.l, A.m.t, A.pw, A.ph); c.clip(); c.fillStyle = color; c.beginPath(); xs.forEach((x,i) => { i ? c.lineTo(A.X(x), A.Y(hi[i])) : c.moveTo(A.X(x), A.Y(hi[i])); }); for (let i = xs.length-1; i >= 0; i--) c.lineTo(A.X(xs[i]), A.Y(lo[i])); c.closePath(); c.fill(); c.restore(); }
+function dots(A, xs, ys, colors, r, alpha){ const c = A.ctx; c.save(); c.beginPath(); c.rect(A.m.l, A.m.t, A.pw, A.ph); c.clip(); c.globalAlpha = alpha == null ? .75 : alpha; for (let i = 0; i < xs.length; i++){ c.fillStyle = Array.isArray(colors) ? colors[i] : colors; c.beginPath(); c.arc(A.X(xs[i]), A.Y(ys[i]), r || 3, 0, 6.2832); c.fill(); } c.restore(); }
+function text(A, s, x, y, color, align){ A.ctx.fillStyle = color || cssv('--ink'); A.ctx.textAlign = align || 'left'; A.ctx.font = '12px "IBM Plex Mono", monospace'; A.ctx.fillText(s, x, y); }
+/* ---- stats ---- */
+function erf(x){ const s = x < 0 ? -1 : 1; x = Math.abs(x); const t = 1/(1+0.3275911*x); const y = 1 - (((((1.061405429*t - 1.453152027)*t) + 1.421413741)*t - 0.284496736)*t + 0.254829592)*t*Math.exp(-x*x); return s*y; }
+const normCdf = z => 0.5*(1 + erf(z/Math.SQRT2));
+function normInv(p){ /* Acklam */ const a=[-3.969683028665376e+01,2.209460984245205e+02,-2.759285104469687e+02,1.383577518672690e+02,-3.066479806614716e+01,2.506628277459239e+00],b=[-5.447609879822406e+01,1.615858368580409e+02,-1.556989798598866e+02,6.680131188771972e+01,-1.328068155288572e+01],c=[-7.784894002430293e-03,-3.223964580411365e-01,-2.400758277161838e+00,-2.549732539343734e+00,4.374664141464968e+00,2.938163982698783e+00],d=[7.784695709041462e-03,3.224671290700398e-01,2.445134137142996e+00,3.754408661907416e+00];const pl=0.02425;let q,r;if(p<pl){q=Math.sqrt(-2*Math.log(p));return(((((c[0]*q+c[1])*q+c[2])*q+c[3])*q+c[4])*q+c[5])/((((d[0]*q+d[1])*q+d[2])*q+d[3])*q+1)}if(p>1-pl){q=Math.sqrt(-2*Math.log(1-p));return-(((((c[0]*q+c[1])*q+c[2])*q+c[3])*q+c[4])*q+c[5])/((((d[0]*q+d[1])*q+d[2])*q+d[3])*q+1)}q=p-0.5;r=q*q;return(((((a[0]*r+a[1])*r+a[2])*r+a[3])*r+a[4])*r+a[5])*q/(((((b[0]*r+b[1])*r+b[2])*r+b[3])*r+b[4])*r+1)}
+const mean = a => a.reduce((s,x) => s+x, 0)/a.length;
+const std = a => { const m = mean(a); return Math.sqrt(a.reduce((s,x) => s+(x-m)*(x-m), 0)/a.length); };
+const fmtN = (x,d) => Number(x).toLocaleString('en-US', { maximumFractionDigits: d == null ? 0 : d, minimumFractionDigits: d == null ? 0 : d });
+let _redraw = []; function onRedraw(f){ _redraw.push(f); }
+window.addEventListener('resize', () => { clearTimeout(window.__rt); window.__rt = setTimeout(() => _redraw.forEach(f => f()), 120); });
+window.addEventListener('themechange', () => _redraw.forEach(f => f()));
+/* inside the portfolio viewer, the back link closes the overlay instead of navigating */
+document.addEventListener('click', e => { const a = e.target.closest && e.target.closest('.back'); if (a && window.parent !== window){ e.preventDefault(); window.parent.postMessage({ closeLab: true }, '*'); } });
+</script>
+<script>
+const rng = makeRng(11), N = 900;
+const G = [ { w:.22, r:12, f:19, m:Math.log(950) }, { w:.30, r:34, f:9, m:Math.log(460) }, { w:.28, r:130, f:6, m:Math.log(390) }, { w:.20, r:22, f:2, m:Math.log(95) } ];
+const raw = [];
+for (let i = 0; i < N; i++){ let u = rng.u(), g = 0; for (; g < 3; g++){ if (u < G[g].w) break; u -= G[g].w; } const c = G[g];
+  const rec = Math.max(1, Math.round(c.r*(0.5 + rng.u()) + (g === 2 ? 25*rng.n() : 0))), fr = Math.max(1, Math.round(c.f + rng.n()*c.f*.28)), mo = Math.round(Math.exp(c.m + rng.n()*.32)*(0.8 + fr/(c.f*5)));
+  raw.push([rec, fr, mo]); }
+const T = raw.map(r => [Math.log1p(r[0]), Math.log1p(r[1]), Math.log(r[2])]);
+const mu = [0,1,2].map(f => mean(T.map(t => t[f]))), sg = [0,1,2].map(f => std(T.map(t => t[f])));
+const X = T.map(t => t.map((v, f) => (v - mu[f])/sg[f]));
+const d2 = (a, b) => { let s = 0; for (let f = 0; f < 3; f++){ const d = a[f]-b[f]; s += d*d; } return s; };
+function init(k, r){ const c = [X[Math.floor(r.u()*N)].slice()]; while (c.length < k){ const ds = X.map(x => Math.min(...c.map(cc => d2(x, cc)))); let tot = ds.reduce((a, b) => a + b, 0), u = r.u()*tot, i = 0; for (; i < N-1; i++){ u -= ds[i]; if (u <= 0) break; } c.push(X[i].slice()); } return c; }
+function assign(C){ const lab = new Array(N); let inertia = 0; for (let i = 0; i < N; i++){ let best = 0, bd = Infinity; for (let c = 0; c < C.length; c++){ const d = d2(X[i], C[c]); if (d < bd){ bd = d; best = c; } } lab[i] = best; inertia += bd; } return { lab, inertia }; }
+function update(C, lab){ const k = C.length, S = Array.from({ length:k }, () => [0,0,0,0]); X.forEach((x, i) => { const s = S[lab[i]]; s[0] += x[0]; s[1] += x[1]; s[2] += x[2]; s[3]++; }); return S.map((s, c) => s[3] ? [s[0]/s[3], s[1]/s[3], s[2]/s[3]] : C[c]); }
+function kmeans(k, seed, restarts){ let best = null; for (let r = 0; r < restarts; r++){ const R = makeRng(seed + r*97); let C = init(k, R), lab, inertia, it = 0; for (; it < 100; it++){ const a = assign(C); lab = a.lab; inertia = a.inertia; const C2 = update(C, lab); const moved = C2.reduce((s, c, i) => s + d2(c, C[i]), 0); C = C2; if (moved < 1e-9) break; } const a = assign(C); if (!best || a.inertia < best.inertia) best = { C, lab: a.lab, inertia: a.inertia, iters: it + 1 }; } return best; }
+const D = new Float32Array(N*N); for (let i = 0; i < N; i++) for (let j = i+1; j < N; j++){ const d = Math.sqrt(d2(X[i], X[j])); D[i*N+j] = d; D[j*N+i] = d; }
+function silhouette(lab, k){ const cnt = new Array(k).fill(0); lab.forEach(l => cnt[l]++); let tot = 0; for (let i = 0; i < N; i++){ const s = new Array(k).fill(0); for (let j = 0; j < N; j++) if (j !== i) s[lab[j]] += D[i*N+j]; const a = cnt[lab[i]] > 1 ? s[lab[i]]/(cnt[lab[i]]-1) : 0; let b = Infinity; for (let c = 0; c < k; c++) if (c !== lab[i] && cnt[c]) b = Math.min(b, s[c]/cnt[c]); tot += cnt[lab[i]] > 1 ? (b - a)/Math.max(a, b) : 0; } return tot/N; }
+const KS = [1,2,3,4,5,6,7,8], SCAN = {};
+KS.forEach(k => { const m = kmeans(k, 3, 6); SCAN[k] = { inertia:m.inertia, sil: k > 1 ? silhouette(m.lab, k) : null }; });
+const bestK = KS.filter(k => k > 1).sort((a, b) => SCAN[b].sil - SCAN[a].sil)[0];
+const PAL = () => ['#22E4FF', '#FF3DA0', '#FFD84A', '#8B5CF6', '#5CFFA8', '#FF8A3D', '#4D8BFF', '#C7F464'];
+let M = kmeans(4, 3, 8), stepState = null;
+
+function drawScatter(){
+  const ax = +$('ax').value, ay = +$('ay').value, NM = ['recency', 'frequency', 'monetary'];
+  const xs = X.map(x => x[ax]), ys = X.map(x => x[ay]);
+  const A = axes($('c-scatter'), { x:[Math.min(...xs) - .2, Math.max(...xs) + .2], y:[Math.min(...ys) - .2, Math.max(...ys) + .2], xl:NM[ax] + ' (standardised log)', yl:NM[ay] + ' (z)', fx:v => v.toFixed(0), fy:v => v.toFixed(0) });
+  const pal = PAL(), lab = stepState ? stepState.lab : M.lab, C = stepState ? stepState.C : M.C;
+  dots(A, xs, ys, lab.map(l => pal[l % 8]), 3.6, .72);
+  C.forEach((c, i) => { const x = A.X(c[ax]), y = A.Y(c[ay]); A.ctx.lineWidth = 3; A.ctx.strokeStyle = cssv('--ink'); A.ctx.fillStyle = pal[i % 8]; A.ctx.beginPath(); A.ctx.arc(x, y, 9, 0, 6.2832); A.ctx.fill(); A.ctx.stroke(); A.ctx.fillStyle = '#070A18'; A.ctx.font = 'bold 11px "IBM Plex Mono"'; A.ctx.textAlign = 'center'; A.ctx.fillText(i + 1, x, y + 4); });
+  $('legend').innerHTML = C.map((_, i) => `<span><i style="background:${pal[i % 8]}"></i>Cluster ${i + 1}</span>`).join('');
+}
+function drawElbow(k){
+  const A = axes($('c-elbow'), { x:[1, 8], y:[0, SCAN[1].inertia*1.05], xl:'k', yl:'inertia', nx:7, m:{l:66}, fy:v => fmtN(v) });
+  line(A, KS, KS.map(x => SCAN[x].inertia), cssv('--cyan'), 2.6); dots(A, KS, KS.map(x => SCAN[x].inertia), cssv('--cyan'), 4, 1); dots(A, [k], [SCAN[k].inertia], cssv('--yellow'), 8, 1);
+}
+function drawSil(k){
+  const ks = KS.slice(1), v = ks.map(x => SCAN[x].sil), A = axes($('c-sil'), { x:[1.4, 8.6], y:[0, Math.max(.6, ...v)*1.15], xl:'k', yl:'silhouette', nx:7, fy:x => x.toFixed(1) });
+  ks.forEach(x => { const px = A.X(x), py = A.Y(SCAN[x].sil), bw = A.pw/9; A.ctx.fillStyle = x === k ? cssv('--yellow') : x === bestK ? cssv('--good') : cssv('--violet'); A.ctx.fillRect(px - bw*.35, py, bw*.7, A.Y(0) - py); });
+  text(A, 'best k = ' + bestK, A.m.l + A.pw - 6, A.m.t + 16, cssv('--good'), 'right');
+}
+function profileTable(){
+  const k = M.C.length, pal = PAL(), tot = raw.reduce((s, r) => s + r[2], 0), mAvg = mean(raw.map(r => r[2]));
+  const rows = M.C.map((_, c) => { const mem = raw.filter((_, i) => M.lab[i] === c); if (!mem.length) return null; const n = mem.length, rec = mean(mem.map(r => r[0])), fr = mean(mem.map(r => r[1])), mo = mean(mem.map(r => r[2])), rev = mem.reduce((s, r) => s + r[2], 0)/tot;
+    let name, act; if (rec > 85){ name = 'At risk'; act = 'Win-back offer before they lapse'; } else if (mo > 1.6*mAvg){ name = 'Champions'; act = 'Reward, early access, referrals'; } else if (fr < 4){ name = 'New or low value'; act = 'Onboarding and second-purchase nudge'; } else { name = 'Loyal regulars'; act = 'Upsell and bundle offers'; }
+    return { c, n, rec, fr, mo, rev, name, act }; }).filter(Boolean).sort((a, b) => b.mo - a.mo);
+  $('tbl').innerHTML = `<tr><th>Cluster</th><th>Customers</th><th>Avg recency (days)</th><th>Avg orders</th><th>Avg spend</th><th>Revenue share</th><th style="text-align:left">Segment · action</th></tr>` +
+    rows.map(r => `<tr><td><span class="pill" style="background:${pal[r.c % 8]}">${r.c + 1}</span></td><td>${r.n} (${(r.n/N*100).toFixed(0)}%)</td><td>${r.rec.toFixed(0)}</td><td>${r.fr.toFixed(1)}</td><td>$${fmtN(r.mo)}</td><td>${(r.rev*100).toFixed(0)}%</td><td style="text-align:left;white-space:normal"><b>${r.name}</b> · ${r.act}</td></tr>`).join('');
+}
+function kpis(){ const k = M.C.length; $('kpis').innerHTML = [[N, 'customers'], [k, 'clusters (k)'], [fmtN(M.inertia), 'inertia (lower is tighter)'], [SCAN[k] && SCAN[k].sil != null ? SCAN[k].sil.toFixed(2) : '–', 'silhouette at this k'], [bestK, 'recommended k by silhouette']].map(x => `<div class="kpi"><b>${x[0]}</b><span>${x[1]}</span></div>`).join(''); }
+function render(){ const k = stepState ? stepState.C.length : M.C.length; drawScatter(); drawElbow(k); drawSil(k); if (!stepState){ profileTable(); kpis(); $('iter').textContent = `Converged in ${M.iters} iterations (best of 8 starts).`; } }
+$('k').addEventListener('input', () => { const k = +$('k').value; $('o-k').textContent = k; stepState = null; M = kmeans(k, 3, 8); render(); });
+$('run').addEventListener('click', () => { const k = +$('k').value; stepState = null; M = kmeans(k, Math.floor(Math.random()*1e6), 8); render(); });
+$('ax').addEventListener('change', render); $('ay').addEventListener('change', render);
+$('stepbtn').addEventListener('click', () => {
+  if (stepState && stepState.running) return; const k = +$('k').value; const R = makeRng(Math.floor(Math.random()*1e6)); stepState = { C: init(k, R), lab: null, it: 0, running: true }; $('stepbtn').disabled = true;
+  (function tick(){ const a = assign(stepState.C); stepState.lab = a.lab; const C2 = update(stepState.C, a.lab), moved = C2.reduce((s, c, i) => s + d2(c, stepState.C[i]), 0); stepState.it++; $('iter').textContent = `Iteration ${stepState.it} · inertia ${fmtN(a.inertia)}`; drawScatter(); stepState.C = C2;
+    if (moved > 1e-9 && stepState.it < 60) setTimeout(tick, 550); else { stepState.running = false; $('stepbtn').disabled = false; $('iter').textContent += ' · converged'; } })();
+});
+onRedraw(render); render();
+window.__lab = { bestK, sil: Object.fromEntries(KS.slice(1).map(k => [k, +SCAN[k].sil.toFixed(3)])), n: N };
+</script></body></html>
