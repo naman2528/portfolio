@@ -633,6 +633,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 
     <div class="planner">
       <form id="planner-form" novalidate autocomplete="on">
+        <input type="text" id="hp" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;opacity:0;height:0">
         <div class="glass step reveal" style="--i:3">
           <h3><i>1</i> What is this about?</h3>
           <div class="opts" id="purposes" role="radiogroup" aria-label="Purpose"></div>
@@ -733,6 +734,8 @@ const PROFILE = {
   linkedin: "https://www.linkedin.com/in/naman-garg-1a537b35a",
   github: "https://github.com/naman2528",
   resume: "",                           /* paste a public link to your PDF resume when it is ready */
+  /* Direct sending: get a free key at https://web3forms.com (enter your email, they mail you the key) and paste it below. Empty = email/WhatsApp buttons only. */
+  web3formsKey: "",
   bookingUrl: "",                       /* optional scheduling link (Calendly etc.) */
   timezone: "Asia/Kolkata",
   tzLabel: "IST",
@@ -1175,6 +1178,7 @@ if (current === 'home') countUp();
     $('preview').textContent = text;
     const subj = encodeURIComponent(`${P.purposes[S.purpose][0]} · ${val('f-name') || 'Portfolio enquiry'}`), body = encodeURIComponent(text);
     const dis = ok ? '' : ' aria-disabled="true"';
+    const live = !!P.web3formsKey;
     const copy = `<button type="button" class="btn" id="a-copy">Copy message</button>`;
     let acts = '', note = '';
     if (S.method === 'email'){
@@ -1193,8 +1197,9 @@ if (current === 'home') countUp();
       acts = P.bookingUrl ? `<a class="btn primary" id="a-main" target="_blank" rel="noopener" href="${ok ? esc(P.bookingUrl) : '#contact'}"${dis}>Book a 30-minute slot →</a>${copy}` : `<a class="btn primary" id="a-main" href="${ok ? 'mailto:' + esc(P.email) + '?subject=' + subj + '&body=' + body : '#contact'}"${dis}>Request a video call by email →</a>${copy}`;
       note = 'Pick a slot on my calendar, then paste the message into the booking notes.';
     }
+    if (live){ acts = `<button type="button" class="btn primary" id="a-send"${dis}>${S.sent ? 'Sent ✓ Send another' : 'Send to Naman directly →'}</button>` + acts.replace('btn primary" id="a-main"', 'btn" id="a-main"'); }
     $('acts').innerHTML = acts;
-    $('send-note').textContent = (ok ? '' : 'Fill the starred fields to unlock the button. ') + note + ' This page does not send anything on its own.';
+    $('send-note').textContent = (ok ? '' : 'Fill the starred fields to unlock the button. ') + (live ? 'Send directly delivers this to my inbox and I reply on the channel you chose. Or use the buttons to message me yourself. ' : '') + note + (live ? '' : ' This page does not send anything on its own.');
   }
   document.querySelectorAll('input[name=purpose]').forEach(r => r.addEventListener('change', () => { S.purpose = +r.value; render(); }));
   document.querySelectorAll('input[name=method]').forEach(r => r.addEventListener('change', () => { S.method = r.value; $('f-contact').value = ''; render(); }));
@@ -1203,6 +1208,21 @@ if (current === 'home') countUp();
   $('acts').addEventListener('click', async e => {
     const main = e.target.closest('#a-main');
     if (main && main.getAttribute('aria-disabled') === 'true'){ e.preventDefault(); return; }
+    if (e.target.closest('#a-send')){
+      S.touched = true;
+      if (!validate(true)){ render(); toast('Fill the starred fields first'); return; }
+      if ($('hp').value) return;
+      if (Date.now() - (S.lastSend || 0) < 20000){ toast('Please wait a few seconds before sending again'); return; }
+      const btn = $('a-send'); btn.textContent = 'Sending…'; btn.disabled = true;
+      const c = val('f-contact'), isMail = S.method === 'email';
+      try {
+        const r = await fetch('https://api.web3forms.com/submit', { method:'POST', headers:{ 'Content-Type':'application/json', Accept:'application/json' }, body: JSON.stringify({ access_key: P.web3formsKey, subject: `Portfolio: ${P.purposes[S.purpose][0]} from ${val('f-name')}`, from_name: val('f-name'), ...(isMail && c ? { email: c } : {}), message: $('preview').textContent }) });
+        const j = await r.json();
+        if (!j.success) throw new Error(j.message || 'failed');
+        S.sent = true; S.lastSend = Date.now(); toast('Message sent. I will reply soon.');
+      } catch(err){ toast('Could not send. Please use the email or WhatsApp button.'); }
+      render(); return;
+    }
     if (e.target.closest('#a-copy')){
       S.touched = true;
       if (!validate(true)){ render(); toast('Fill the starred fields first'); return; }
@@ -1210,7 +1230,7 @@ if (current === 'home') countUp();
     }
   });
   $('planner-form').addEventListener('submit', e => e.preventDefault());
-  ['f-name','f-contact','f-msg'].forEach(id => $(id).addEventListener('blur', () => { S.touched = true; render(); }));
+  ['f-name','f-contact','f-msg'].forEach(id => $(id).addEventListener('blur', () => { if (!S.touched){ S.touched = true; render(); } }));
   window.__prefill = o => { S.purpose = o.purpose; const r = document.querySelector('input[name=purpose][value="' + o.purpose + '"]'); if (r) r.checked = true; $('f-msg').value = o.message; render(); $('f-name').focus(); };
   render();
 })();
