@@ -717,23 +717,23 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
    EDIT HERE. Replace every value below with your own details.
    ===================================================================== */
 const PROFILE = {
-  showSampleNotice: true,
+  showSampleNotice: false,
 
-  name: "Your Name",
-  initials: "YN",
-  roles: ["Data Scientist", "ML Engineer", "Data Analyst", "Storyteller with data"],
-  status: "Open to Data Scientist and Analyst roles · From July 2027",
+  name: "Naman Jain",
+  initials: "NJ",
+  roles: ["Data Scientist", "Data Analyst", "MCA Data Science student"],
+  status: "Open to Data Analyst and Data Scientist roles · Internships welcome",
   headline: ["Turning messy data into ", "decisions", " people act on."],
-  intro: "I am an <b>MCA student specialising in Data Science</b>. I build end-to-end machine learning projects, from cleaning raw data to shipping a model that someone can actually use.",
+  intro: "I am an <b>MCA student specialising in Data Science</b> at CGC University, Mohali, with a BCA and MERN-stack training behind me. I build hands-on machine learning and statistics projects, and I am looking for data analyst and data scientist opportunities.",
 
   /* contact details */
-  email: "your.email@example.com",
-  phone: "+91 90000 00000",
-  whatsapp: "919000000000",            /* country code + number, digits only */
-  linkedin: "https://www.linkedin.com/in/your-handle",
-  github: "https://github.com/your-username",
-  resume: "https://drive.google.com/your-resume-link",
-  bookingUrl: "https://calendly.com/your-handle/intro-call",   /* any scheduling link, or leave "" */
+  email: "namangarg361@gmail.com",
+  phone: "+91 70155 00481",
+  whatsapp: "917015500481",             /* country code + number, digits only */
+  linkedin: "https://www.linkedin.com/in/naman-garg-1a537b35a",
+  github: "https://github.com/naman2528",
+  resume: "",                           /* paste a public link to your PDF resume when it is ready */
+  bookingUrl: "",                       /* optional scheduling link (Calendly etc.) */
   timezone: "Asia/Kolkata",
   tzLabel: "IST",
   workDays: ["Mon","Tue","Wed","Thu","Fri","Sat"],
@@ -743,60 +743,60 @@ const PROFILE = {
     { key: "whatsapp", icon: "💬", name: "WhatsApp",    best: "Quick questions, interview scheduling",        reply: "Replies within a few hours" },
     { key: "linkedin", icon: "🔗", name: "LinkedIn",    best: "Recruiters, networking, referrals",            reply: "Replies within 1 to 2 days" },
     { key: "call",     icon: "📞", name: "Phone call",  best: "Urgent interview slots, offer discussions",    reply: "Calls 10:00 to 20:00 IST" },
-    { key: "video",    icon: "🎥", name: "Video call",  best: "Screening rounds, project discussions",        reply: "Book a 30-minute slot" }
+    { key: "video",    icon: "🎥", name: "Video call",  best: "Screening rounds, project discussions",        reply: "Book by email" }
   ],
 
   stats: [
-    { value: "8.4", label: "CGPA in MCA, 2 semesters in" },
-    { value: "4",   label: "Live projects you can try in the browser" },
-    { value: "1",   label: "Data science internship" },
-    { value: "3",   label: "Industry certifications" }
+    { value: "7.4", label: "CGPA in BCA" },
+    { value: "4",   label: "Live ML and statistics projects" },
+    { value: "60",  label: "Days of MERN-stack summer training" },
+    { value: "1st", label: "Year of MCA (Data Science)" }
   ],
   now: [
-    ["Learning", "Deploying models with Docker and AWS"],
-    ["Building", "A RAG chatbot over my college notes"],
-    ["Reading", "Designing Machine Learning Systems"]
+    ["Learning", "Machine learning with scikit-learn, statistics and Microsoft Azure through my MCA"],
+    ["Building", "This portfolio and four live ML and statistics labs"],
+    ["Next", "Projects on real public datasets"]
   ],
 
   facts: [
-    ["Target roles", "Data Scientist, Data Analyst, ML Engineer (junior)"],
-    ["Education",    "MCA (Data Science specialisation), Your University, 2025 to 2027"],
-    ["Availability", "Full-time from July 2027. Internship available earlier."],
-    ["Location",     "City, India. Open to relocation and remote work."],
-    ["Core stack",   "Python, SQL, scikit-learn, XGBoost, Pandas, Power BI, Streamlit"],
-    ["Best proof",   "Four live ML and statistics labs built from scratch, each with measured results"],
-    ["Languages",    "English (professional), Hindi (native)"]
+    ["Target roles", "Data Analyst, Data Scientist (internship and entry level)"],
+    ["Education",    "MCA (Data Science specialisation), CGC University, Mohali, 1st year (1st semester) · BCA, Om Sterling Global University, Hisar, 7.4 CGPA"],
+    ["Availability", "Open to internships now. Full-time after completing MCA."],
+    ["Location",     "Mohali, Punjab (from Bhuna, Haryana)"],
+    ["Core stack",   "Python, Pandas, NumPy, Matplotlib, PostgreSQL, Power BI · MERN stack (JavaScript, React, Node.js, MongoDB) · scikit-learn and Azure (learning)"],
+    ["Best proof",   "Four live ML and statistics labs on this site, each with measured results"],
+    ["Languages",    "Hindi, English"]
   ],
   why: [
     ["I finish projects", "Every project here runs end to end, with a working demo and numbers computed live."],
-    ["I explain results simply", "I present findings to non-technical people and tie each one to a decision."],
-    ["I learn fast", "Picked up SQL, ML and Power BI in under a year, and I keep shipping."]
+    ["I explain results plainly", "Each lab explains what every metric means and what it cannot tell you."],
+    ["I can ship it as an app", "MERN-stack training means I can turn an analysis into a working web app."]
   ],
 
   projects: [
     {
-      title: "Churn Prediction Lab", tag: "Machine Learning", lab: "churn",
+      title: "Churn Prediction Lab", tag: "Machine Learning", lab: "churn", repo: "churn-prediction-lab",
       problem: "Which customers are about to leave? A logistic regression model, written from scratch, scores customers and shows what drives churn.",
       metrics: [["0.79","ROC-AUC on held-out data"],["41%","of churners in the riskiest 20%"],["3,000","synthetic customers"]],
       how: ["Standardised features with no test-set leakage", "Gradient descent with L2, live loss curve", "Adjustable threshold with precision, recall and confusion matrix"],
       stack: ["JavaScript","Logistic regression","ROC / AUC","Gradient descent"]
     },
     {
-      title: "Customer Segmentation Lab", tag: "Clustering", lab: "segmentation",
+      title: "Customer Segmentation Lab", tag: "Clustering", lab: "segmentation", repo: "customer-segmentation-lab",
       problem: "Group customers by recency, frequency and spend, then turn each cluster into a marketing action.",
       metrics: [["4","segments rediscovered"],["0.53","silhouette score"],["900","synthetic customers"]],
       how: ["K-means with k-means++ and 8 restarts", "Elbow and silhouette charts choose k", "Step-through animation shows centroids moving"],
       stack: ["JavaScript","K-means","RFM analysis","Silhouette"]
     },
     {
-      title: "Sales Forecasting Lab", tag: "Time Series", lab: "forecast",
+      title: "Sales Forecasting Lab", tag: "Time Series", lab: "forecast", repo: "sales-forecasting-lab",
       problem: "Forecast daily sales and compare four methods fairly on a holdout period.",
       metrics: [["4.4%","MAPE, best model"],["-40%","error vs seasonal naive"],["1,095","days of history"]],
       how: ["Seasonal naive, moving average, Holt-Winters, regression", "Auto-tuned smoothing parameters, training data only", "95% prediction band with measured coverage"],
       stack: ["JavaScript","Holt-Winters","Regression","MAPE / RMSE"]
     },
     {
-      title: "A/B Test Analyzer", tag: "Statistics", lab: "abtest",
+      title: "A/B Test Analyzer", tag: "Statistics", lab: "abtest", repo: "ab-test-analyzer",
       problem: "Did the variant really win? A z-test, a Bayesian view, a sample-size planner, and a simulation of why peeking misleads.",
       metrics: [["23% vs 5%","false positives: peeking vs once"],["14,751","visitors per group in the example plan"],["98%","Bayesian chance B wins (example)"]],
       how: ["Two-proportion z-test with confidence interval", "Beta posteriors, 40,000 Monte Carlo draws", "1,000 simulated A/A tests"],
@@ -804,22 +804,26 @@ const PROFILE = {
     }
   ],
 
+  /* levels: "strong" = use daily, "working" = comfortable, "learning" = still learning. Be honest, recruiters test this. */
   skills: [
-    { group: "Languages and databases", items: [["Python","strong"],["SQL","strong"],["R","working"],["MySQL","working"],["PostgreSQL","working"]] },
-    { group: "Machine learning and statistics", items: [["scikit-learn","strong"],["XGBoost","strong"],["Feature engineering","strong"],["Hypothesis testing","working"],["Time series","working"],["PyTorch","learning"],["NLP","working"]] },
-    { group: "Data and visualisation", items: [["Pandas","strong"],["NumPy","strong"],["Power BI","working"],["Tableau","working"],["Matplotlib","strong"],["Plotly","working"],["Excel","strong"]] },
-    { group: "Tools and deployment", items: [["Git","strong"],["Jupyter","strong"],["Streamlit","working"],["FastAPI","working"],["Docker","learning"],["AWS","learning"]] }
+    { group: "Data analysis", items: [["Python","working"],["Pandas","working"],["NumPy","working"],["Matplotlib","working"],["PostgreSQL","working"],["Power BI","working"],["MS Office","working"]] },
+    { group: "Web and programming", items: [["DSA","working"],["JavaScript","working"],["React","working"],["Node.js","working"],["Express.js","working"],["MongoDB","working"],["HTML and CSS","working"]] },
+    { group: "Cloud", items: [["Microsoft Azure","learning"]] },
+    { group: "Shown in my labs", items: [["Classification","working"],["Clustering","working"],["Time series","working"],["A/B testing","working"],["Hypothesis testing","working"]] },
+    { group: "Still learning", items: [["scikit-learn","learning"],["Statistics","learning"],["Git and GitHub","learning"]] }
   ],
   journey: [
-    { title: "Data Science Intern", meta: "Company Name · Jan 2026 to Jun 2026 · Remote", points: ["Built a lead-scoring model that improved qualified-lead rate by 14%", "Automated a weekly reporting pipeline in Python and SQL", "Presented findings to the product team every sprint"] },
-    { title: "MCA, Data Science specialisation", meta: "Your University · 2025 to 2027 · CGPA 8.4", points: ["Coursework: Machine Learning, Big Data, Statistics, Data Mining", "Teaching assistant for the Python lab", "Winner, department hackathon 2026"] },
-    { title: "BCA", meta: "Your College · 2022 to 2025 · 78%", points: ["Computer science foundation: DBMS, algorithms, OOP"] }
+    { title: "MERN Stack Summer Training", meta: "Sensation Software Solutions, Mohali · 60 days", points: ["Completed 60 days of hands-on training in the MERN stack: MongoDB, Express.js, React and Node.js", "Built a Quora-style full-stack project during the training (not deployed, so no live link)", "Full-stack foundation that now helps me turn data projects into working web apps"] },
+    { title: "MCA, Data Science specialisation", meta: "CGC University, Mohali · 1st year, 1st semester", points: ["Specialising in Data Science", "Built four live ML and statistics labs: churn prediction, segmentation, forecasting and A/B testing"] },
+    { title: "BCA", meta: "Om Sterling Global University, Hisar · 7.4 CGPA", points: ["Completed BCA with a 7.4 CGPA"] }
   ],
   /* certifications: ["Name", "Issuer · Year", "https://link-to-verify-credential"]  (third item optional, must start with https://) */
   certs: [
-    ["Google Data Analytics Certificate", "Coursera · 2025"],
-    ["Machine Learning Specialization", "DeepLearning.AI · 2026"],
-    ["SQL for Data Science", "Coursera · 2025"]
+    ["MERN Stack Summer Training", "Sensation Software Solutions, Mohali · 60 days"],
+    ["Introduction to Artificial Intelligence (AI)", "IBM via Coursera · Oct 2026", "https://coursera.org/verify/RCNCLAL824S1"],
+    ["Data Processing and Visualisation", "NASSCOM FutureSkills Prime (IT-ITeS SSC) · Nov 2026"],
+    ["Data Analytics Job Simulation", "Deloitte via Forage · Dec 2025"],
+    ["Solutions Architecture Job Simulation", "AWS via Forage · Dec 2025"]
   ],
   purposes: [
     ["Full-time role", "I want to hire you"],
@@ -844,7 +848,7 @@ $('brand-name').textContent = P.name;
 $('status-text').textContent = P.status;
 $('hero-title').innerHTML = esc(P.headline[0]) + '<span class="grad">' + esc(P.headline[1]) + '</span>' + esc(P.headline[2]);
 $('hero-intro').innerHTML = P.intro;
-$('resume-link').href = P.resume;
+if (P.resume){ $('resume-link').href = P.resume; } else { $('resume-link').hidden = true; }
 $('id-name').textContent = P.name;
 $('id-role').textContent = P.roles[0] + ' · MCA';
 $('footer-name').textContent = '© ' + new Date().getFullYear() + ' ' + P.name;
@@ -863,7 +867,7 @@ $('skills-grid').innerHTML = P.skills.map((g,i) => `
 $('timeline').innerHTML = P.journey.map((j,i) => `
   <div class="glass tl-item tilt reveal" style="--i:${i+1}"><h3>${esc(j.title)}</h3><div class="meta mono">${esc(j.meta)}</div>
   <ul>${j.points.map(p => `<li>${esc(p)}</li>`).join('')}</ul></div>`).join('');
-$('certs').innerHTML = P.certs.map((c,i) => `<li class="glass tilt reveal" style="--i:${i+2}"><b>${esc(c[0])}</b><span>${esc(c[1])}</span>${c[2] && /^https:\/\//.test(c[2]) ? `<a class="verify" href="${esc(c[2])}" target="_blank" rel="noopener">Verify credential ↗</a>` : ''}</li>`).join('');
+$('certs').innerHTML = !P.certs.length ? '<li class="glass reveal" style="--i:2;padding:22px;color:var(--muted)">Certifications will appear here once I complete them. I only list ones I have earned.</li>' : P.certs.map((c,i) => `<li class="glass tilt reveal" style="--i:${i+2}"><b>${esc(c[0])}</b><span>${esc(c[1])}</span>${c[2] && /^https:\/\//.test(c[2]) ? `<a class="verify" href="${esc(c[2])}" target="_blank" rel="noopener">Verify credential ↗</a>` : ''}</li>`).join('');
 
 /* ---------- projects + filters ---------- */
 const tags = ['All', ...new Set(P.projects.map(p => p.tag))];
@@ -877,7 +881,7 @@ function renderProjects(){
       <div class="metrics">${p.metrics.map(m => `<div class="metric"><b>${esc(m[0])}</b><span>${esc(m[1])}</span></div>`).join('')}</div>
       <ul class="how">${p.how.map(h => `<li>${esc(h)}</li>`).join('')}</ul>
       <div class="stack">${p.stack.map(s => `<span>${esc(s)}</span>`).join('')}</div>
-      <div class="acts-row"><button type="button" class="btn primary small" data-lab="${esc(p.lab)}">▶ Open live demo</button><a class="btn small" href="projects/${esc(p.lab)}.html" target="_blank" rel="noopener">Full page ↗</a><span class="badge">synthetic data</span></div>
+      <div class="acts-row"><button type="button" class="btn primary small" data-lab="${esc(p.lab)}">▶ Open live demo</button><a class="btn small" href="projects/${esc(p.lab)}.html" target="_blank" rel="noopener">Full page ↗</a>${p.repo ? `<a class="btn small" href="${esc(P.github)}/${esc(p.repo)}" target="_blank" rel="noopener">Code ↗</a>` : ''}<span class="badge">synthetic data</span></div>
     </article>`).join('');
 }
 $('filters').addEventListener('click', e => { const b = e.target.closest('button[data-tag]'); if (!b) return; activeTag = b.dataset.tag; renderFilters(); renderProjects(); });
@@ -1271,8 +1275,8 @@ function copyText(t, ok){ navigator.clipboard.writeText(t).then(() => toast(ok |
 const LEVEL = { strong:'use daily', working:'comfortable', learning:'learning' };
 const SKILL_INDEX = {};   /* lowercase name -> {name, level, group} */
 P.skills.forEach(g => g.items.forEach(i => { SKILL_INDEX[i[0].toLowerCase()] = { name:i[0], level:i[1], group:g.group }; }));
-const ALIAS = { 'sklearn':'scikit-learn', 'scikit learn':'scikit-learn', 'powerbi':'power bi', 'postgres':'postgresql', 'github':'git', 'ml':'machine learning', 'js':'javascript', 'pyspark':'spark', 'tf':'tensorflow' };
-const INFER = { 'machine learning':['strong','Machine learning'], 'classification':['strong','Classification'], 'regression':['strong','Regression'], 'clustering':['strong','Clustering'], 'statistics':['working','Statistics'], 'a/b testing':['working','A/B testing'], 'data visualization':['strong','Data visualisation'], 'data visualisation':['strong','Data visualisation'], 'dashboards':['working','Dashboards'], 'forecasting':['working','Forecasting'], 'time series':['working','Time series'], 'nlp':['working','NLP'], 'data cleaning':['strong','Data cleaning'], 'etl':['working','ETL'], 'model deployment':['working','Model deployment'], 'javascript':['working','JavaScript'], 'rest apis':['working','REST APIs'], 'feature engineering':['strong','Feature engineering'], 'hypothesis testing':['working','Hypothesis testing'] };
+const ALIAS = { 'sklearn':'scikit-learn', 'azure':'microsoft azure', 'ms office':'ms office', 'office':'ms office', 'data structures':'dsa', 'ds and algo':'dsa', 'scikit learn':'scikit-learn', 'powerbi':'power bi', 'postgres':'postgresql', 'github':'git', 'ml':'machine learning', 'js':'javascript', 'pyspark':'spark', 'tf':'tensorflow' };
+const INFER = { 'machine learning':['working','Machine learning'], 'classification':['working','Classification'], 'regression':['working','Regression'], 'clustering':['working','Clustering'], 'statistics':['working','Statistics'], 'a/b testing':['working','A/B testing'], 'data visualization':['working','Data visualisation'], 'data visualisation':['working','Data visualisation'], 'dashboards':['working','Dashboards'], 'forecasting':['working','Forecasting'], 'time series':['working','Time series'], 'nlp':['working','NLP'], 'data cleaning':['working','Data cleaning'], 'etl':['working','ETL'], 'model deployment':['working','Model deployment'], 'javascript':['working','JavaScript'], 'rest apis':['working','REST APIs'], 'feature engineering':['working','Feature engineering'], 'hypothesis testing':['working','Hypothesis testing'] };
 Object.keys(INFER).forEach(k => { if (!SKILL_INDEX[k]) SKILL_INDEX[k] = { name:INFER[k][1], level:INFER[k][0], group:'Skills shown in my projects' }; });
 const projText = p => [p.title, p.tag, p.problem, ...p.how, ...p.stack, ...p.metrics.map(m => m.join(' '))].join(' ').toLowerCase();
 function projectsUsing(skill){ const k = skill.toLowerCase(); return P.projects.filter(p => projText(p).includes(k) || (k === 'machine learning' && /classif|regress|cluster|forecast/.test(projText(p)))); }
@@ -1330,18 +1334,18 @@ function answer(raw){
   if (has('thank', 'thanks')) return { text: 'You are welcome! If you would like to talk to me directly, the contact page builds a message for you.', actions: contactActs };
   if (has('contact', 'email', 'e-mail', 'phone', 'call', 'whatsapp', 'reach', 'linkedin', 'github', 'get in touch', 'hire', 'interview', 'schedule'))
     return { text: `You can reach me by email (**${P.email}**), WhatsApp, LinkedIn, phone (**${P.phone}**) or a video call. I answer email within a day and WhatsApp within a few hours, ${P.workHours[0]}:00 to ${P.workHours[1]}:00 ${P.tzLabel}. The contact page builds the message for you.`, actions: [...contactActs, { label:'LinkedIn', run:() => window.open(P.linkedin, '_blank', 'noopener') }, { label:'GitHub', run:() => window.open(P.github, '_blank', 'noopener') }] };
-  if (has('resume', 'cv', 'curriculum')) return { text: 'My resume is one click away. It is a one-page, ATS-friendly PDF.', actions: [{ label:'Open resume', run:() => window.open(P.resume, '_blank', 'noopener') }] };
+  if (has('resume', 'cv', 'curriculum')) return P.resume ? { text: 'My resume is one click away.', actions: [{ label:'Open resume', run:() => window.open(P.resume, '_blank', 'noopener') }] } : { text: 'My resume is being finalised and is not online yet. Email me and I will send it.', actions: contactActs };
   if (has('salary', 'ctc', 'package', 'compensation', 'expected pay', 'stipend')) return { text: 'I have not published a salary expectation here. It depends on the role, scope and location, and I am happy to discuss it directly.', actions: contactActs };
   if (has('available', 'availability', 'notice', 'join', 'joining', 'start date', 'when can you', 'full time', 'full-time', 'internship')) return { text: `${FACT('Availability')}\n${P.status}.`, actions: [A.page('Contact me', 'contact')] };
   if (has('relocat', 'remote', 'location', 'where are you', 'based', 'city', 'hybrid', 'onsite', 'on-site')) return { text: FACT('Location'), actions: [A.page('Contact me', 'contact')] };
   if (has('cgpa', 'gpa', 'education', 'degree', 'college', 'university', 'mca', 'bca', 'study', 'studying', 'qualification', 'graduat', 'marks', 'percentage')) return { text: `${FACT('Education')}.\n` + P.journey.filter(j => /MCA|BCA/.test(j.title)).map(j => `**${j.title}**: ${j.meta}. ${j.points[0]}`).join('\n'), actions: [A.page('See experience', 'experience')] };
-  if (has('certif', 'course', 'courses', 'coursera', 'badge')) return { text: P.certs.map(c => `**${c[0]}**, ${c[1]}`).join('\n'), actions: [A.page('See experience', 'experience')] };
-  if (has('experience', 'intern', 'worked', 'work history', 'job', 'employment', 'years')) { const j = P.journey[0]; return { text: `**${j.title}**: ${j.meta}\n${j.points.map(p => '• ' + p).join('\n')}\nI am a final-year student, so my experience is one internship plus four projects. I would rather say that plainly.`, actions: [A.page('Full timeline', 'experience')] }; }
+  if (has('certif', 'course', 'courses', 'coursera', 'badge')) return { text: P.certs.length ? P.certs.map(c => `**${c[0]}**, ${c[1]}`).join('\n') : 'I have not listed any certifications yet. I only add ones I have completed. My learning so far is my MCA in Data Science, MERN-stack training and the four live labs.', actions: [A.page('See experience', 'experience')] };
+  if (has('experience', 'intern', 'worked', 'work history', 'job', 'employment', 'years')) { const j = P.journey[0]; return { text: `**${j.title}**: ${j.meta}\n${j.points.map(p => '• ' + p).join('\n')}\nI am early in my career: a 60-day MERN-stack training, an MCA in progress and four live projects. I would rather say that plainly.`, actions: [A.page('Full timeline', 'experience')] }; }
   const sp = findProject(q);
   if (sp) return { text: `${sp.problem}\n\n**Results** (synthetic data): ${sp.metrics.map(m => m[0] + ' ' + m[1]).join('; ')}.\n\n**How**: ${sp.how.join('; ')}.\n\n**Stack**: ${sp.stack.join(', ')}.`, actions: [A.lab('Open live demo', sp.lab), A.page('All projects', 'projects')] };
   if (has('project', 'built', 'projects', 'work samples', 'portfolio', 'best project', 'showcase', 'demo')) return { text: `I have built four live labs, each from scratch:\n` + P.projects.map(p => '• ' + projLine(p)).join('\n') + '\nAll of them use synthetic data generated in your browser, and you can try each one.', actions: [A.page('Open projects', 'projects'), A.lab('Try the Churn Lab', 'churn')] };
   const sm = skillMentions(q); if (sm.length) return skillAnswer(sm);
-  if (has('skill', 'tech stack', 'stack', 'tools', 'technologies', 'languages do you', 'what do you know', 'good at', 'proficient', 'expertise', 'strength')) { return { text: P.skills.map(g => `**${g.group}**: ${g.items.filter(i => i[1] !== 'learning').map(i => i[0]).join(', ')}`).join('\n') + `\nStill learning: ${P.skills.flatMap(g => g.items.filter(i => i[1] === 'learning').map(i => i[0])).join(', ')}.`, actions: [A.page('Skills in 3D', 'skills')] }; }
+  if (has('skill', 'tech stack', 'stack', 'tools', 'technologies', 'languages do you', 'what do you know', 'good at', 'proficient', 'expertise', 'strength')) { return { text: P.skills.map(g => `**${g.group}**: ${g.items.map(i => i[0] + (i[1] === 'learning' ? ' (learning)' : '')).join(', ')}`).join('\n'), actions: [A.page('Skills in 3D', 'skills')] }; }
   if (has('why should', 'why hire', 'why you', 'unique', 'different', 'stand out', 'special')) return { text: P.why.map(w => `**${w[0]}.** ${w[1]}`).join('\n'), actions: [A.page('Quick facts', 'about')] };
   if (has('weak', 'gap', 'improve', 'learning', 'working on', 'currently', 'not good')) return { text: `I am currently learning: ${P.now[0][1]}, and building ${P.now[1][1]}. Skills I would not yet call strong: ${P.skills.flatMap(g => g.items.filter(i => i[1] === 'learning').map(i => i[0])).join(', ')}.`, actions: [A.page('See skills', 'skills')] };
   if (has('language', 'speak', 'hindi', 'english')) return { text: FACT('Languages') };
@@ -1452,8 +1456,8 @@ function renderJD(r){
   const chip = s => `<span class="jchip ${s.mine === 'strong' ? 's' : s.mine === 'working' ? 'w' : s.mine === 'learning' ? 'l' : 'x'}">${esc(s.name)}<small>${s.mine ? (s.mine === 'strong' ? 'daily' : s.mine === 'working' ? 'comfortable' : 'learning') : 'gap'}</small></span>`;
   const group = (t, a) => a.length ? `<div class="rsec"><h4>${t}</h4><div class="jchips">${a.map(chip).join('')}</div></div>` : '';
   let expNote = '';
-  if (r.minYears !== null && r.minYears >= 3) expNote = `This role asks for ${r.exp}. I am a final-year student with one internship and four projects, so I would be a stretch candidate on experience.`;
-  else if (r.minYears !== null) expNote = `Experience level (${r.exp}) is in line with where I am: final-year MCA, one internship, four projects.`;
+  if (r.minYears !== null && r.minYears >= 3) expNote = `This role asks for ${r.exp}. I am an MCA student early in my career, with MERN-stack training and four projects, so I would be a stretch candidate on experience.`;
+  else if (r.minYears !== null) expNote = `Experience level (${r.exp}) is in line with where I am: MCA in progress, MERN-stack training, four projects.`;
   const summary = `Role: ${r.title} at ${r.company} (${r.location}, ${r.type})\nFit with ${P.name}: ${r.score}% (${lab})\nMatches: ${mine.map(s => s.name).join(', ') || 'none'}\nGaps: ${gaps.map(s => s.name).join(', ') || 'none'}\n${r.projects.length ? 'Most relevant projects: ' + r.projects.map(p => p.title).join(', ') : ''}`;
   $('jd-out').innerHTML = `
     <div class="res-top"><div class="ring"><svg viewBox="0 0 100 100"><defs><linearGradient id="rg" x1="0" x2="1"><stop offset="0" stop-color="#22E4FF"/><stop offset=".5" stop-color="#8B5CF6"/><stop offset="1" stop-color="#FF3DA0"/></linearGradient></defs><circle class="tr" cx="50" cy="50" r="42" pathLength="100"/><circle class="pr" id="jd-ring" cx="50" cy="50" r="42" pathLength="100"/></svg><b>${r.score}%</b></div>
@@ -1463,7 +1467,7 @@ function renderJD(r){
     ${r.skills.length ? `<div class="keyline"><span><i style="background:var(--cyan)"></i>use daily</span><span><i style="background:var(--yellow)"></i>comfortable</span><span><i style="background:var(--magenta)"></i>learning</span><span><i style="border:1.5px dashed var(--muted)"></i>gap, not on my profile</span></div>` : ''}
     ${r.resp.length ? `<div class="rsec"><h4>Responsibilities</h4><ul class="rlist">${r.resp.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>` : ''}
     ${r.projects.length ? `<div class="rsec"><h4>My most relevant projects</h4><div class="jchips">${r.projects.map(p => `<button type="button" class="btn small" data-lab="${esc(p.lab)}">▶ ${esc(p.title)}</button>`).join('')}</div></div>` : ''}
-    ${gaps.length ? `<div class="rsec"><h4>Honest gaps</h4><p style="color:var(--soft);font-size:15.5px">${esc(gaps.map(s => s.name).join(', '))}. I have not used ${gaps.length > 1 ? 'these' : 'this'} yet. ${gaps.some(g => ['Spark','Airflow','Docker','AWS','Kubernetes','PyTorch','TensorFlow'].includes(g.name)) ? 'I learn tools like these quickly, and Docker, AWS and PyTorch are already on my learning list.' : 'I pick up new tools quickly.'}</p></div>` : ''}
+    ${gaps.length ? `<div class="rsec"><h4>Honest gaps</h4><p style="color:var(--soft);font-size:15.5px">${esc(gaps.map(s => s.name).join(', '))}. I have not used ${gaps.length > 1 ? 'these' : 'this'} yet. I am willing to learn ${gaps.length > 1 ? 'them' : 'it'}, but I will not claim experience I do not have.</p></div>` : ''}
     <div class="jd-actions" style="margin-top:22px"><button type="button" class="btn primary" id="jd-copy">Copy recruiter summary</button><button type="button" class="btn" id="jd-talk">Discuss this role with me →</button></div>`;
   requestAnimationFrame(() => requestAnimationFrame(() => { const rg = $('jd-ring'); if (rg) rg.style.strokeDasharray = r.score + ' 100'; }));
   $('jd-copy').addEventListener('click', () => copyText(summary, 'Summary copied'));
@@ -1490,7 +1494,7 @@ const FILES = {
   'skills.txt': () => P.skills.map(g => tl('c1', g.group) + '\n  ' + g.items.map(i => (i[1] === 'strong' ? '● ' : i[1] === 'working' ? '◐ ' : '○ ') + i[0]).join('\n  ')).join('\n') + '\n\n● use daily  ◐ comfortable  ○ learning',
   'experience.txt': () => P.journey.map(j => tl('c3', j.title) + '\n  ' + tl('dim', j.meta) + '\n' + j.points.map(p => '  • ' + esc(p)).join('\n')).join('\n\n'),
   'education.txt': () => P.journey.filter(j => /MCA|BCA/.test(j.title)).map(j => tl('c3', j.title) + '\n  ' + tl('dim', j.meta)).join('\n'),
-  'certs.txt': () => P.certs.map(c => '✔ ' + esc(c[0]) + '  ' + tl('dim', c[1])).join('\n'),
+  'certs.txt': () => P.certs.length ? P.certs.map(c => '✔ ' + esc(c[0]) + '  ' + tl('dim', c[1])).join('\n') : tl('dim', 'none listed yet. I only list certifications I have completed.'),
   'contact.txt': () => `email     ${P.email}\nphone     ${P.phone}\nlinkedin  ${P.linkedin}\ngithub    ${P.github}\nhours     ${P.workHours[0]}:00-${P.workHours[1]}:00 ${P.tzLabel}`
 };
 const CMDS = {
@@ -1508,7 +1512,7 @@ const CMDS = {
   cd(){ return tl('dim', 'this shell is read-only. Use ls and cat, or open <page>.'); },
   open(a){ const t = (a[0] || '').toLowerCase(); if (LABS[t]){ setTimeout(() => { $('term-ov').hidden = true; openLab(t); }, 250); return `launching ${tl('c1', LABS[t])}…`; } const alias = { home:'home', about:'about', projects:'projects', skills:'skills', experience:'experience', jd:'jd', match:'jd', contact:'contact' }; if (alias[t]){ setTimeout(() => { $('term-ov').hidden = true; go(alias[t]); }, 250); return `opening ${tl('c1', alias[t])}…`; } return tl('c2', 'usage: open <home|about|projects|skills|experience|jd|contact|churn|segmentation|forecast|abtest>'); },
   theme(a){ const t = a[0]; if (t !== 'dark' && t !== 'light') return tl('c2', 'usage: theme <dark|light>'); setTimeout(() => setTheme(t), 100); return `theme set to ${tl('c3', t)}`; },
-  resume(){ window.open(P.resume, '_blank', 'noopener'); return 'opening resume…'; },
+  resume(){ if (!P.resume) return 'resume is not online yet. Email ' + P.email; window.open(P.resume, '_blank', 'noopener'); return 'opening resume…'; },
   github(){ window.open(P.github, '_blank', 'noopener'); return 'opening github…'; }, linkedin(){ window.open(P.linkedin, '_blank', 'noopener'); return 'opening linkedin…'; },
   neofetch(){ const n = P.skills.reduce((a, g) => a + g.items.length, 0); return `${tl('c1', 'guest')}@${tl('c1', 'portfolio')}\n${tl('dim', '─────────────────')}\n${tl('c3', 'OS')}        PortfolioOS 3.0\n${tl('c3', 'Host')}      ${esc(P.name)}\n${tl('c3', 'Role')}      ${esc(P.roles[0])}\n${tl('c3', 'Degree')}    MCA, Data Science\n${tl('c3', 'Skills')}    ${n} listed\n${tl('c3', 'Projects')}  ${P.projects.length} live labs\n${tl('c3', 'Theme')}     ${curTheme()}\n${tl('c3', 'Status')}    ${esc(P.status)}`; },
   history(){ return hist.map((h, i) => `${tl('dim', String(i + 1).padStart(3))}  ${esc(h)}`).join('\n') || tl('dim', '(empty)'); },
@@ -1543,7 +1547,7 @@ function palActions(){
   PAGES.forEach(p => a.push({ g:'Go to', i:'page', t:p[1], k:'', run:() => go(p[0]) }));
   Object.keys(LABS).forEach(id => a.push({ g:'Live projects', i:'lab', t:LABS[id], k:'lab', run:() => openLab(id) }));
   a.push({ g:'Assistant and tools', i:'ai', t:'Ask the AI about me', k:'chat', run:openChat }, { g:'Assistant and tools', i:'tool', t:'Open terminal', k:'`', run:openTerm }, { g:'Assistant and tools', i:'tool', t:'Match a job description', k:'jd', run:() => go('jd') }, { g:'Assistant and tools', i:'theme', t:'Toggle dark / light theme', k:'theme', run:() => toggleTheme() });
-  a.push({ g:'Links and contact', i:'copy', t:'Copy email address', k:P.email, run:() => copyText(P.email, 'Email copied') }, { g:'Links and contact', i:'link', t:'Open resume', k:'pdf', run:() => window.open(P.resume, '_blank', 'noopener') }, { g:'Links and contact', i:'link', t:'Open GitHub', k:'', run:() => window.open(P.github, '_blank', 'noopener') }, { g:'Links and contact', i:'link', t:'Open LinkedIn', k:'', run:() => window.open(P.linkedin, '_blank', 'noopener') });
+  a.push({ g:'Links and contact', i:'copy', t:'Copy email address', k:P.email, run:() => copyText(P.email, 'Email copied') }, ...(P.resume ? [{ g:'Links and contact', i:'link', t:'Open resume', k:'pdf', run:() => window.open(P.resume, '_blank', 'noopener') }] : []), { g:'Links and contact', i:'link', t:'Open GitHub', k:'', run:() => window.open(P.github, '_blank', 'noopener') }, { g:'Links and contact', i:'link', t:'Open LinkedIn', k:'', run:() => window.open(P.linkedin, '_blank', 'noopener') });
   P.skills.forEach(g => g.items.forEach(i => { if (i[1] === 'strong') a.push({ g:'Skills (ask the AI)', i:'ai', t:'Do you know ' + i[0] + '?', k:'skill', run:() => { openChat(); setTimeout(() => ask('Do you know ' + i[0] + '?'), 200); } }); }));
   return a;
 }

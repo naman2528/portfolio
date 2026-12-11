@@ -2,10 +2,10 @@
 
 Personal data science portfolio: six pages, live 3D background, dark/light theme, an in-browser Q&A assistant, a job-description matcher, a command palette, a terminal, and four live ML and statistics labs.
 
-**Live:** https://YOUR-PORTFOLIO-URL
+**Live:** https://naman2528.github.io/portfolio/
 
 ## Edit it
-Open `index.html` and change the `PROFILE` object near the top of the script (name, contact details, projects, skills, experience, certifications). Set `showSampleNotice` to `false` to hide the sample banner.
+Open `index.html` and change the `PROFILE` object near the top of the script (name, contact details, projects, skills, experience, certifications). 
 
 ## Structure
 - `index.html` the whole site
